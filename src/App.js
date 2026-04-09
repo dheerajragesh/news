@@ -1,47 +1,27 @@
-import './App.css';
-import axios from 'axios';
-import { useEffect, useState } from 'react';
+import React from "react";
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Categories from "./pages/Categories";
+import Header from "./components/Header";
+import Footer from "./components/Footer"; // imported Footer
+import "./App.css";
 
 function App() {
-  const [news, setNews] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  const API_KEY = "1a41a8cedb9cb5976c2830d80595b371";
-
-  useEffect(() => {
-    axios.get(`https://api.currentsapi.services/v1/latest-news?apiKey=${API_KEY}`)
-      .then(response => {
-        console.log(response.data);
-        setNews(response.data.news); // 👈 IMPORTANT (QNews uses "news")
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error(err);
-        setError(err.message);
-        setLoading(false);
-      });
-  }, []);
-
   return (
-    <div className="App">
-      <h1>Latest News</h1>
-
-      {loading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
-
-      <div className="cards-container">
-        {news.map((item, index) => (
-          <div className="card" key={index}>
-            <h2>{item.title}</h2>
-            <p>{item.description}</p>
-            <a href={item.url} target="_blank" rel="noreferrer">
-              Read more
-            </a>
-          </div>
-        ))}
+    <Router>
+      <div className="App">
+        <Header />
+        <div className="container my-4">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/categories" element={<Categories />} />
+          </Routes>
+        </div>
+        {/* Render Footer to remove ESLint warning */}
+        <Footer />
       </div>
-    </div>
+    </Router>
   );
 }
 
