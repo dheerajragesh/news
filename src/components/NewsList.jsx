@@ -19,12 +19,16 @@ const NewsList = ({ news, itemsPerPage = 6 }) => {
           <div className="col-12 col-md-6 col-lg-4 mb-4" key={index}>
             <div className="card h-100">
               <img
-                src={item.image || "https://via.placeholder.com/300x180?text=No+Image"}
+                src={
+                  item.image ||
+                  "https://via.placeholder.com/300x180?text=No+Image"
+                }
                 className="card-img-top"
                 alt={item.title}
                 onError={(e) => {
                   e.target.onerror = null;
-                  e.target.src = "https://via.placeholder.com/300x180?text=No+Image";
+                  e.target.src =
+                    "https://via.placeholder.com/300x180?text=No+Image";
                 }}
               />
               <div className="card-body d-flex flex-column">
@@ -34,7 +38,7 @@ const NewsList = ({ news, itemsPerPage = 6 }) => {
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-dark mt-auto"
+                  className="btn btn-dark mt-auto d-block mx-auto w-auto px-3"
                 >
                   Read More
                 </a>
@@ -49,7 +53,10 @@ const NewsList = ({ news, itemsPerPage = 6 }) => {
         <nav>
           <ul className="pagination justify-content-center">
             <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-              <button className="page-link" onClick={() => handlePageChange(currentPage - 1)}>
+              <button
+                className="page-link"
+                onClick={() => handlePageChange(currentPage - 1)}
+              >
                 Previous
               </button>
             </li>
@@ -59,14 +66,22 @@ const NewsList = ({ news, itemsPerPage = 6 }) => {
                 key={page}
                 className={`page-item ${currentPage === page ? "active" : ""}`}
               >
-                <button className="page-link" onClick={() => handlePageChange(page)}>
+                <button
+                  className="page-link"
+                  onClick={() => handlePageChange(page)}
+                >
                   {page}
                 </button>
               </li>
             ))}
 
-            <li className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}>
-              <button className="page-link" onClick={() => handlePageChange(currentPage + 1)}>
+            <li
+              className={`page-item ${currentPage === totalPages ? "disabled" : ""}`}
+            >
+              <button
+                className="page-link"
+                onClick={() => handlePageChange(currentPage + 1)}
+              >
                 Next
               </button>
             </li>
